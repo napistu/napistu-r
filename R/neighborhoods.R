@@ -54,29 +54,10 @@ create_neighborhood_table <- function(
     validate_verbose(verbose)
     
     cli::cli_alert_info("Starting create_neighborhood_table")
-    
-    compartmentalized_species <- napistu$network$ng_utils$compartmentalize_species(sbml_dfs, species_id)
-    compartmentalized_species_ids <- compartmentalized_species[["sc_id"]]
-    
-    compartmentalized_species_attrs <- sbml_dfs$compartmentalized_species %>%
-        dplyr::filter(rownames(.) %in% compartmentalized_species_ids) %>%
-        dplyr::mutate(
-            sc_id = rownames(.),
-            sc_id = factor(sc_id, levels = compartmentalized_species_ids)
-        ) %>%
-        dplyr::as_tibble() %>%
-        dplyr::arrange(sc_id)
-    
-    if (
-        nrow(compartmentalized_species_attrs) !=
-        length(compartmentalized_species_ids)
-    ) {
-        cli::cli_abort(
-            "compartmentalized species attributes were not aligned to IDs,
-      this is unexpected behavior"
-        )
-    }
-    
+
+    compartmentalized_species_attrs <- get_cspecies(napistu_list, species_id)
+    compartmentalized_species_ids <- as.character(compartmentalized_species_attrs$sc_id)
+
     cli::cli_alert_info(
         "Species -> compartmentalized species finished
     Neighborhoods will be created for {.field {length(compartmentalized_species_ids)}} compartment{?s}:

@@ -585,7 +585,7 @@ select_score_overlay_palette <- function(score_palette, ...) {
     return(score_palette_obj)
 }
 
-add_pathway_outlines <- function(grob, pathway_coords) {
+add_pathway_outlines <- function(grob, pathway_coords, alpha = 0.2, palette_option = "D") {
     out <- grob + geom_rect(
         data = pathway_coords,
         aes(
@@ -595,9 +595,9 @@ add_pathway_outlines <- function(grob, pathway_coords) {
             ymax = y_max + 0.05,
             fill = label_wrap
         ),
-        alpha = 0.2
+        alpha = alpha
     ) +
-        scale_fill_viridis_d("Pathway")
+        scale_fill_viridis_d("Pathway", option = palette_option)
     
     return(out)
 }
