@@ -95,6 +95,8 @@ plot_subgraph <- function (
 #' @inheritParams validate_vertex_size
 #' @inheritParams validate_max_labeled_species
 #' @inheritParams validate_target_plot_width
+#' @inheritParams validate_pathway_outline_alpha
+#' @inheritParams validate_pathway_outline_palette
 #' 
 #' @examples
 #' suppressPackageStartupMessages(library(dplyr))
@@ -138,7 +140,9 @@ plot_one_component <- function (
     edge_width = 0.5,
     show_edges_if = NULL,
     max_labeled_species = 20,
-    target_plot_width = 6
+    target_plot_width = 6,
+    pathway_outline_alpha = 0.2,
+    pathway_outline_palette = "D"
 ) {
     
     validate_network_layout(network_layout)
@@ -148,6 +152,8 @@ plot_one_component <- function (
     validate_vertex_size(vertex_size)
     validate_max_labeled_species(max_labeled_species)
     validate_target_plot_width(target_plot_width)
+    validate_pathway_outline_alpha(pathway_outline_alpha)
+    validate_pathway_outline_palette(pathway_outline_palette)
     
     validate_napistu_list(napistu_list)
     napistu <- napistu_list$python_modules$napistu
@@ -209,7 +215,9 @@ plot_one_component <- function (
         edge_width = edge_width,
         show_edges_if = show_edges_if,
         vertex_size = vertex_size,
-        target_plot_width = target_plot_width
+        target_plot_width = target_plot_width,
+        pathway_outline_alpha = pathway_outline_alpha,
+        pathway_outline_palette = pathway_outline_palette
     )
     
     return(grob)
@@ -270,7 +278,9 @@ plot_one_component_render <- function (
     edge_width = 0.5,
     show_edges_if = NULL,
     vertex_size = 6,
-    target_plot_width = 6
+    target_plot_width = 6,
+    pathway_outline_alpha = 0.2,
+    pathway_outline_palette = "D"
 ) {
     
     validate_network_layout(network_layout)
@@ -278,6 +288,8 @@ plot_one_component_render <- function (
     validate_show_edges_if(show_edges_if)
     checkmate::assert_number(vertex_size, lower = 0)
     validate_target_plot_width(target_plot_width)
+    validate_pathway_outline_alpha(pathway_outline_alpha)
+    validate_pathway_outline_palette(pathway_outline_palette)
     
     rendering_prep_list <- prepare_rendering(
         component_network,
@@ -306,7 +318,12 @@ plot_one_component_render <- function (
     }
     
     if (!is.null(reaction_sources) && nrow(reaction_sources) > 0) {
-        component_grob <- add_pathway_outlines(component_grob, pathway_coords)
+        component_grob <- add_pathway_outlines(
+            component_grob,
+            pathway_coords,
+            pathway_outline_alpha = pathway_outline_alpha,
+            pathway_outline_palette = pathway_outline_palette
+        )
     }
     
     color_scheme <- add_node_color_palette(

@@ -17,7 +17,9 @@ plot_one_component(
   edge_width = 0.5,
   show_edges_if = NULL,
   max_labeled_species = 20,
-  target_plot_width = 6
+  target_plot_width = 6,
+  pathway_outline_alpha = 0.2,
+  pathway_outline_palette = "D"
 )
 }
 \arguments{
@@ -94,6 +96,10 @@ graph's layout and the value of `target_plot_width`.}
 \item{target_plot_width}{optional, specification for how large the planned plot is.
 knowing this helps to allow for more labels in a large plot where obscured
 labels will be filtered.}
+
+\item{pathway_outline_alpha}{transparency of pathway outline fills}
+
+\item{pathway_outline_palette}{viridis discrete palette option}
 }
 \description{
 Plot One Component

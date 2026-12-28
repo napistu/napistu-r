@@ -4,9 +4,7 @@
 #' single species.
 #'
 #' @inheritParams validate_napistu_list
-#' @param species_id A species identifier (the primary key of the `species`
-#'   table in `SBML_dfs`). If `NULL`, all compartmentalized species are
-#'   returned.
+#' @inheritParams validate_species_id
 #'
 #' @returns A tibble of compartmentalized species attributes with an `sc_id`
 #'   column added. When `species_id` is provided, rows are ordered by
@@ -17,9 +15,10 @@
 #' get_cspecies(napistu_list)
 #' get_cspecies(napistu_list, species_id = random_species(napistu_list))
 #' @export
-get_cspecies <- function (napistu_list, species_id = NULL) {
+get_cspecies <- function(napistu_list, species_id = NULL) {
 
     validate_napistu_list(napistu_list)
+    validate_species_id(napistu_list, species_id)
     sbml_dfs <- napistu_list$sbml_dfs
     napistu <- napistu_list$python_modules$napistu
 
@@ -28,7 +27,10 @@ get_cspecies <- function (napistu_list, species_id = NULL) {
     if (is.null(species_id)) {
         cspecies_ids <- rownames(all_cspecies)
     } else {
-        selected_cspecies <- napistu$network$ng_utils$compartmentalize_species(sbml_dfs, species_id)
+        selected_cspecies <- napistu$network$ng_utils$compartmentalize_species(
+            sbml_dfs,
+            species_id
+        )
         cspecies_ids <- selected_cspecies[["sc_id"]]
     }
 
@@ -43,7 +45,10 @@ get_cspecies <- function (napistu_list, species_id = NULL) {
 
     if (nrow(cspecies) != length(cspecies_ids)) {
         cli::cli_abort(
-            "Compartmentalized species attributes were not aligned to IDs; this is unexpected behavior"
+            paste(
+                "Compartmentalized species attributes were not aligned",
+                "to IDs; this is unexpected behavior"
+            )
         )
     }
 
