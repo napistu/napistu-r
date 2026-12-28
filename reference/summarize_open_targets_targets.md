@@ -62,16 +62,16 @@ summarize_open_targets_targets(target_ensembl_gene_ids)
 #> # A tibble: 75 × 13
 #>    approvedSymbol disease_name      score affected_pathway animal_model clinical
 #>    <chr>          <chr>             <dbl>            <dbl>        <dbl>    <dbl>
-#>  1 EIF2B2         CACH syndrome      0.82             NA          NA       NA   
-#>  2 EIF2B2         leukoencephalopa…  0.78             NA          NA       NA   
-#>  3 ESR1           breast cancer      0.74             NA          NA        0.99
+#>  1 EIF2B2         leukoencephalopa…  0.81             NA          NA       NA   
+#>  2 ESR1           breast cancer      0.75             NA          NA        0.99
+#>  3 ESR1           osteoporosis       0.73             NA           0.44     0.98
 #>  4 EIF2B2         leukoencephalopa…  0.72             NA          NA       NA   
-#>  5 ESR1           osteoporosis       0.72             NA           0.4      0.98
-#>  6 ESR1           breast carcinoma   0.71              0.4        NA        0.88
-#>  7 ESR1           breast neoplasm    0.69             NA          NA        0.94
-#>  8 ESR1           neoplasm           0.67             NA          NA        0.95
-#>  9 ESR1           endometriosis      0.66             NA          NA        0.9 
-#> 10 ESR1           Estrogen resista…  0.66             NA           0.57    NA   
+#>  5 ESR1           breast carcinoma   0.72              0.4        NA        0.9 
+#>  6 ESR1           endometriosis      0.68             NA          NA        0.91
+#>  7 ESR1           breast neoplasm    0.67             NA          NA        0.91
+#>  8 ESR1           neoplasm           0.66             NA          NA        0.93
+#>  9 ESR1           Estrogen resista…  0.66             NA           0.56    NA   
+#> 10 EIF2B2         leukoencephalopa…  0.64             NA          NA       NA   
 #> # ℹ 65 more rows
 #> # ℹ 7 more variables: genetic_association <dbl>, genetic_literature <dbl>,
 #> #   literature <dbl>, rna_expression <dbl>, somatic_mutation <dbl>,

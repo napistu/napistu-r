@@ -26,6 +26,8 @@ loading the core Napistu objects - an `sbml_dfs`, `napistu_graph`,
   : Convert Napistu Graph
 - [`convert_sbml_dfs()`](https://napistu.github.io/napistu-r/reference/convert_sbml_dfs.md)
   : Convert SBML DFs
+- [`get_cspecies()`](https://napistu.github.io/napistu-r/reference/get_cspecies.md)
+  : Get Compartmentalized Species
 - [`load_assets()`](https://napistu.github.io/napistu-r/reference/load_assets.md)
   : Load Assets
 - [`load_single_asset()`](https://napistu.github.io/napistu-r/reference/load_single_asset.md)

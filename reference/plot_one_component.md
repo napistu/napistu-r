@@ -18,7 +18,9 @@ plot_one_component(
   edge_width = 0.5,
   show_edges_if = NULL,
   max_labeled_species = 20,
-  target_plot_width = 6
+  target_plot_width = 6,
+  pathway_outline_alpha = 0.2,
+  pathway_outline_palette = "D"
 )
 ```
 
@@ -155,6 +157,14 @@ plot_one_component(
   this helps to allow for more labels in a large plot where obscured
   labels will be filtered.
 
+- pathway_outline_alpha:
+
+  transparency of pathway outline fills
+
+- pathway_outline_palette:
+
+  viridis discrete palette option
+
 ## Examples
 
 ``` r
@@ -169,21 +179,19 @@ setup_napistu_list(create_napistu_config())
 #> ℹ Creating derived assets
 #> ℹ Creating a table of species names to support lookups by name
 #> ℹ Loading sbml_dfs from sbml_dfs.pkl
-#> Error in value[[3L]](cond): Failed to load sbml_dfs from
-#> /home/runner/work/_temp/Library/napistu.r/extdata/test_pathway/sbml_dfs.pkl:
-#> ImportError:
-#> /usr/share/miniconda/envs/napistu-env/lib/python3.11/lib-dynload/pyexpat.cpython-311-x86_64-linux-gnu.so:
-#> undefined symbol: XML_SetAllocTrackerActivationThreshold Run
-#> `reticulate::py_last_error()` for details.
+#> ℹ Loading napistu_graph from napistu_graph.pkl
+#> ℹ Loading species_identifiers from species_identifiers.tsv
+#> ℹ Loading optional precomputed_distances from precomputed_distances.parquet
+#> ℹ Loading optional reactions_source_total_counts from reactions_source_total_counts.tsv
+#> ✔ Assets loaded successfully
+#> ℹ Creating a df with nested tables for each ontology to support lookups by identifiers
+#> ℹ Comprehensively validating assets
+#> ✔ Napistu environment setup complete - creating napistu_list object in the parent environment
 subgraph_vertices <- sample(napistu_list$napistu_graph$vs["name"], 100)
-#> Error: object 'napistu_list' not found
 subgraph_list <- define_subgraphs(napistu_list, subgraph_vertices, max_components = 2)
-#> Error: object 'napistu_list' not found
 component_list <- subgraph_list[[1]]
-#> Error: object 'subgraph_list' not found
 score_overlay <- tibble::tibble(name = sample(subgraph_vertices, 20)) %>%
     dplyr::mutate(score = abs(stats::rnorm(dplyr::n())))
-#> Error: object 'subgraph_vertices' not found
 
 plot_one_component(
     napistu_list,
@@ -193,7 +201,7 @@ plot_one_component(
     edge_width = 0.5,
     target_plot_width = 6
 )
-#> Error: object 'score_overlay' not found
+
 
 # advanced features
 plot_one_component(
@@ -205,5 +213,4 @@ plot_one_component(
     edge_width = 0.5,
     show_edges_if = list(weight = list(cutoff = 0.6, retain = "below"))
 )
-#> Error: object 'score_overlay' not found
 ```

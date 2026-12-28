@@ -22,7 +22,9 @@ plot_one_neighborhood(
   edge_width = 0.5,
   show_edges_if = NULL,
   max_labeled_species = 30L,
-  target_plot_width = 6
+  target_plot_width = 6,
+  pathway_outline_alpha = 0.2,
+  pathway_outline_palette = "D"
 )
 ```
 
@@ -176,6 +178,14 @@ plot_one_neighborhood(
   this helps to allow for more labels in a large plot where obscured
   labels will be filtered.
 
+- pathway_outline_alpha:
+
+  transparency of pathway outline fills
+
+- pathway_outline_palette:
+
+  viridis discrete palette option
+
 ## Value
 
 a ggplot2 grob
@@ -194,14 +204,15 @@ setup_napistu_list(create_napistu_config())
 #> ℹ Creating derived assets
 #> ℹ Creating a table of species names to support lookups by name
 #> ℹ Loading sbml_dfs from sbml_dfs.pkl
-#> Error in value[[3L]](cond): Failed to load sbml_dfs from
-#> /home/runner/work/_temp/Library/napistu.r/extdata/test_pathway/sbml_dfs.pkl:
-#> ImportError:
-#> /usr/share/miniconda/envs/napistu-env/lib/python3.11/lib-dynload/pyexpat.cpython-311-x86_64-linux-gnu.so:
-#> undefined symbol: XML_SetAllocTrackerActivationThreshold Run
-#> `reticulate::py_last_error()` for details.
+#> ℹ Loading napistu_graph from napistu_graph.pkl
+#> ℹ Loading species_identifiers from species_identifiers.tsv
+#> ℹ Loading optional precomputed_distances from precomputed_distances.parquet
+#> ℹ Loading optional reactions_source_total_counts from reactions_source_total_counts.tsv
+#> ✔ Assets loaded successfully
+#> ℹ Creating a df with nested tables for each ontology to support lookups by identifiers
+#> ℹ Comprehensively validating assets
+#> ✔ Napistu environment setup complete - creating napistu_list object in the parent environment
 species_id <- random_species(napistu_list)
-#> Error: object 'napistu_list' not found
 
 neighborhood_table <- create_neighborhood_table(
     napistu_list,
@@ -210,26 +221,25 @@ neighborhood_table <- create_neighborhood_table(
     max_neighbors = 30L,
     max_steps = 15L
 )
-#> Error: object 'napistu_list' not found
+#> ℹ Starting create_neighborhood_table
+#> ℹ Species -> compartmentalized species finished
+#> Neighborhoods will be created for 1 compartment:
+#> SC00000122
+#> ℹ Extracting neighborhood attributes
+#> ℹ Completed create_neighborhood_table
 
 entry <- 1
 vertices <- neighborhood_table$vertices[[entry]]
-#> Error: object 'neighborhood_table' not found
 edges <- neighborhood_table$edges[[entry]]
-#> Error: object 'neighborhood_table' not found
 reaction_sources <- neighborhood_table$reaction_sources[[entry]]
-#> Error: object 'neighborhood_table' not found
 sc_id <- neighborhood_table$sc_id[entry]
-#> Error: object 'neighborhood_table' not found
 sc_name <- neighborhood_table$sc_name[entry]
-#> Error: object 'neighborhood_table' not found
 
 score_overlay <- vertices %>%
     dplyr::filter(node_type == "species") %>%
     dplyr::distinct(s_id) %>%
     dplyr::sample_frac(0.5) %>%
     dplyr::mutate(score = stats::rnorm(dplyr::n()))
-#> Error: object 'vertices' not found
 
 # score_overlay <- summarize_indication(
 #   napistu_list,
@@ -246,7 +256,8 @@ plot_one_neighborhood(
     sc_name,
     score_overlay = NULL
 )
-#> Error: object 'napistu_list' not found
+#> ℹ Starting plot_one_neighborhood
+
 
 plot_one_neighborhood(
     napistu_list,
@@ -259,7 +270,8 @@ plot_one_neighborhood(
     score_palette = "log2 fold-change",
     edge_width = 0.5
 )
-#> Error: object 'napistu_list' not found
+#> ℹ Starting plot_one_neighborhood
+
 
 # advanced features
 plot_one_neighborhood(
@@ -274,5 +286,5 @@ plot_one_neighborhood(
     edge_width = 0.5,
     show_edges_if = list(weight = list(cutoff = 0.6, retain = "below"))
 )
-#> Error: object 'napistu_list' not found
+#> ℹ Starting plot_one_neighborhood
 ```

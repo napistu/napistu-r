@@ -152,14 +152,15 @@ setup_napistu_list(create_napistu_config())
 #> ℹ Creating derived assets
 #> ℹ Creating a table of species names to support lookups by name
 #> ℹ Loading sbml_dfs from sbml_dfs.pkl
-#> Error in value[[3L]](cond): Failed to load sbml_dfs from
-#> /home/runner/work/_temp/Library/napistu.r/extdata/test_pathway/sbml_dfs.pkl:
-#> ImportError:
-#> /usr/share/miniconda/envs/napistu-env/lib/python3.11/lib-dynload/pyexpat.cpython-311-x86_64-linux-gnu.so:
-#> undefined symbol: XML_SetAllocTrackerActivationThreshold Run
-#> `reticulate::py_last_error()` for details.
+#> ℹ Loading napistu_graph from napistu_graph.pkl
+#> ℹ Loading species_identifiers from species_identifiers.tsv
+#> ℹ Loading optional precomputed_distances from precomputed_distances.parquet
+#> ℹ Loading optional reactions_source_total_counts from reactions_source_total_counts.tsv
+#> ✔ Assets loaded successfully
+#> ℹ Creating a df with nested tables for each ontology to support lookups by identifiers
+#> ℹ Comprehensively validating assets
+#> ✔ Napistu environment setup complete - creating napistu_list object in the parent environment
 species_id <- random_species(napistu_list)
-#> Error: object 'napistu_list' not found
 
 create_neighborhood_table(
     species_id,
@@ -167,5 +168,15 @@ create_neighborhood_table(
     network_type = "hourglass",
     max_steps = 5L,
 )
-#> Error: object 'napistu_list' not found
+#> ℹ Starting create_neighborhood_table
+#> ℹ Species -> compartmentalized species finished
+#> Neighborhoods will be created for 1 compartment:
+#> SC00000070
+#> ℹ Extracting neighborhood attributes
+#> ℹ Completed create_neighborhood_table
+#> # A tibble: 1 × 8
+#>   sc_name       s_id      c_id   sc_Source               sc_id vertices edges   
+#>   <chr>         <chr>     <chr>  <list>                  <fct> <named > <named >
+#> 1 E4P [cytosol] S00000049 C0000… <napistu.source.Source> SC00… <tibble> <tibble>
+#> # ℹ 1 more variable: reaction_sources <named list>
 ```

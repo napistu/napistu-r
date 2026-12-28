@@ -37,12 +37,30 @@ setup_napistu_list(create_napistu_config())
 #> ℹ Creating derived assets
 #> ℹ Creating a table of species names to support lookups by name
 #> ℹ Loading sbml_dfs from sbml_dfs.pkl
-#> Error in value[[3L]](cond): Failed to load sbml_dfs from
-#> /home/runner/work/_temp/Library/napistu.r/extdata/test_pathway/sbml_dfs.pkl:
-#> ImportError:
-#> /usr/share/miniconda/envs/napistu-env/lib/python3.11/lib-dynload/pyexpat.cpython-311-x86_64-linux-gnu.so:
-#> undefined symbol: XML_SetAllocTrackerActivationThreshold Run
-#> `reticulate::py_last_error()` for details.
+#> ℹ Loading napistu_graph from napistu_graph.pkl
+#> ℹ Loading species_identifiers from species_identifiers.tsv
+#> ℹ Loading optional precomputed_distances from precomputed_distances.parquet
+#> ℹ Loading optional reactions_source_total_counts from reactions_source_total_counts.tsv
+#> ✔ Assets loaded successfully
+#> ℹ Creating a df with nested tables for each ontology to support lookups by identifiers
+#> ℹ Comprehensively validating assets
+#> ✔ Napistu environment setup complete - creating napistu_list object in the parent environment
 convert_sbml_dfs(napistu_list$sbml_dfs)
-#> Error: object 'napistu_list' not found
+#> 
+#> ── SBML Data Frames Collection ─────────────────────────────────────────────────
+#> compartments: 8 rows, 2 columns
+#> Columns: "c_id" and "c_name"
+#> 
+#> species: 124 rows, 2 columns
+#> Columns: "s_id" and "s_name"
+#> 
+#> compartmentalized_species: 146 rows, 4 columns
+#> Columns: "sc_id", "sc_name", "s_id", and "c_id"
+#> 
+#> reactions: 86 rows, 3 columns
+#> Columns: "r_id", "r_name", and "r_isreversible"
+#> 
+#> reaction_species: 339 rows, 5 columns
+#> Columns: "rsc_id", "r_id", "sc_id", "stoichiometry", and "sbo_term"
+#> 
 ```
