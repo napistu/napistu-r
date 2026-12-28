@@ -28,6 +28,7 @@ reference:
   contents:
   - convert_napistu_graph
   - convert_sbml_dfs
+  - get_cspecies
   - load_assets
   - load_single_asset 
 - subtitle: "Default Python Environment"

@@ -632,6 +632,62 @@ validate_vertex_size <- function(vertex_size) {
     return(invisible(TRUE))
 }
 
+#' Validate Species Identifier
+#'
+#' @inheritParams validate_napistu_list
+#' @param species_id A species identifier (the primary key of the `species`
+#'   table in `SBML_dfs`). `NULL` is allowed when the caller wants all species.
+#'
+#' @return Invisible TRUE if valid, throws error if invalid
+#'
+#' @keywords internal
+validate_species_id <- function(napistu_list, species_id) {
+    if (is.null(species_id)) {
+        return(invisible(TRUE))
+    }
+
+    checkmate::assert_string(species_id)
+    species_ids <- rownames(napistu_list$sbml_dfs$species)
+    if (!(species_id %in% species_ids)) {
+        cli::cli_abort(
+            "{.val {species_id}} is not a species identifier in this model"
+        )
+    }
+
+    return(invisible(TRUE))
+}
+
+#' Validate Pathway Outline Alpha
+#'
+#' @param pathway_outline_alpha transparency of pathway outline fills
+#'
+#' @return Invisible TRUE if valid, throws error if invalid
+#'
+#' @keywords internal
+validate_pathway_outline_alpha <- function(pathway_outline_alpha) {
+    checkmate::assert_number(
+        pathway_outline_alpha,
+        lower = 0,
+        upper = 1
+    )
+    return(invisible(TRUE))
+}
+
+#' Validate Pathway Outline Palette
+#'
+#' @param pathway_outline_palette viridis discrete palette option
+#'
+#' @return Invisible TRUE if valid, throws error if invalid
+#'
+#' @keywords internal
+validate_pathway_outline_palette <- function(pathway_outline_palette) {
+    checkmate::assert_choice(
+        pathway_outline_palette,
+        choices = c("A", "B", "C", "D", "E", "F", "G", "H")
+    )
+    return(invisible(TRUE))
+}
+
 ensure_required_keys <- function (keys, required_keys, object_name) {
     
     checkmate::assert_character(keys)

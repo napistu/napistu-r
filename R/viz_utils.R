@@ -585,7 +585,26 @@ select_score_overlay_palette <- function(score_palette, ...) {
     return(score_palette_obj)
 }
 
-add_pathway_outlines <- function(grob, pathway_coords) {
+#' Add Pathway Outlines
+#'
+#' @param grob ggplot object to annotate
+#' @param pathway_coords pathway bounding boxes with `x_min`, `x_max`,
+#'   `y_min`, `y_max`, and `label_wrap`
+#' @param pathway_outline_alpha transparency of pathway outline fills
+#' @param pathway_outline_palette viridis discrete palette option
+#'
+#' @returns a ggplot object with pathway outlines added
+#'
+#' @keywords internal
+add_pathway_outlines <- function(
+    grob,
+    pathway_coords,
+    pathway_outline_alpha = 0.2,
+    pathway_outline_palette = "D"
+) {
+    validate_pathway_outline_alpha(pathway_outline_alpha)
+    validate_pathway_outline_palette(pathway_outline_palette)
+
     out <- grob + geom_rect(
         data = pathway_coords,
         aes(
@@ -595,10 +614,13 @@ add_pathway_outlines <- function(grob, pathway_coords) {
             ymax = y_max + 0.05,
             fill = label_wrap
         ),
-        alpha = 0.2
+        alpha = pathway_outline_alpha
     ) +
-        scale_fill_viridis_d("Pathway")
-    
+        scale_fill_viridis_d(
+            "Pathway",
+            option = pathway_outline_palette
+        )
+
     return(out)
 }
 

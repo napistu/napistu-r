@@ -54,29 +54,10 @@ create_neighborhood_table <- function(
     validate_verbose(verbose)
     
     cli::cli_alert_info("Starting create_neighborhood_table")
-    
-    compartmentalized_species <- napistu$network$ng_utils$compartmentalize_species(sbml_dfs, species_id)
-    compartmentalized_species_ids <- compartmentalized_species[["sc_id"]]
-    
-    compartmentalized_species_attrs <- sbml_dfs$compartmentalized_species %>%
-        dplyr::filter(rownames(.) %in% compartmentalized_species_ids) %>%
-        dplyr::mutate(
-            sc_id = rownames(.),
-            sc_id = factor(sc_id, levels = compartmentalized_species_ids)
-        ) %>%
-        dplyr::as_tibble() %>%
-        dplyr::arrange(sc_id)
-    
-    if (
-        nrow(compartmentalized_species_attrs) !=
-        length(compartmentalized_species_ids)
-    ) {
-        cli::cli_abort(
-            "compartmentalized species attributes were not aligned to IDs,
-      this is unexpected behavior"
-        )
-    }
-    
+
+    compartmentalized_species_attrs <- get_cspecies(napistu_list, species_id)
+    compartmentalized_species_ids <- as.character(compartmentalized_species_attrs$sc_id)
+
     cli::cli_alert_info(
         "Species -> compartmentalized species finished
     Neighborhoods will be created for {.field {length(compartmentalized_species_ids)}} compartment{?s}:
@@ -248,6 +229,8 @@ plot_neighborhoods <- function(
 #' @inheritParams process_weights_for_layout
 #' @inheritParams validate_max_labeled_species
 #' @inheritParams validate_target_plot_width
+#' @inheritParams validate_pathway_outline_alpha
+#' @inheritParams validate_pathway_outline_palette
 #'
 #' @returns a ggplot2 grob
 #'
@@ -336,7 +319,9 @@ plot_one_neighborhood <- function(
     edge_width = 0.5,
     show_edges_if = NULL,
     max_labeled_species = 30L,
-    target_plot_width = 6
+    target_plot_width = 6,
+    pathway_outline_alpha = 0.2,
+    pathway_outline_palette = "D"
 ) {
     
     validate_napistu_list(napistu_list)
@@ -355,6 +340,8 @@ plot_one_neighborhood <- function(
     validate_show_edges_if(show_edges_if)
     validate_max_labeled_species(max_labeled_species)
     validate_target_plot_width(target_plot_width)
+    validate_pathway_outline_alpha(pathway_outline_alpha)
+    validate_pathway_outline_palette(pathway_outline_palette)
     
     cli::cli_alert_info("Starting plot_one_neighborhood")
     
@@ -404,7 +391,9 @@ plot_one_neighborhood <- function(
         edge_weights = edge_weights,
         edge_width = edge_width,
         show_edges_if = show_edges_if,
-        target_plot_width = target_plot_width
+        target_plot_width = target_plot_width,
+        pathway_outline_alpha = pathway_outline_alpha,
+        pathway_outline_palette = pathway_outline_palette
     )
 }
 
@@ -418,7 +407,9 @@ plot_one_neighborhood_render <- function(
     edge_weights = NULL,
     edge_width = 0.5,
     show_edges_if = NULL,
-    target_plot_width = 6
+    target_plot_width = 6,
+    pathway_outline_alpha = 0.2,
+    pathway_outline_palette = "D"
 ) {
     
     rendering_prep_list <- prepare_rendering(
@@ -454,7 +445,12 @@ plot_one_neighborhood_render <- function(
     }
     
     if (!is.null(reaction_sources) && nrow(reaction_sources) > 0) {
-        neighborhood_grob <- add_pathway_outlines(neighborhood_grob, pathway_coords)
+        neighborhood_grob <- add_pathway_outlines(
+            neighborhood_grob,
+            pathway_coords,
+            pathway_outline_alpha = pathway_outline_alpha,
+            pathway_outline_palette = pathway_outline_palette
+        )
     }
     
     color_scheme <- add_node_color_palette(

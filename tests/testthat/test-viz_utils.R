@@ -148,3 +148,68 @@ test_that("edge filtering handles NA values correctly", {
     expect_false("D" %in% filtered_edges$from)  # Row 4: weight=0.3, correlation=0.85
     expect_false("F" %in% filtered_edges$from)  # Row 6: weight=0.1, correlation=NA
 })
+
+create_pathway_coords <- function() {
+    tibble::tibble(
+        x_min = 0,
+        x_max = 1,
+        y_min = 0,
+        y_max = 1,
+        label_wrap = "pathway"
+    )
+}
+
+test_that("add_pathway_outlines uses the requested alpha and palette", {
+    grob <- ggplot2::ggplot()
+    result <- add_pathway_outlines(
+        grob,
+        create_pathway_coords(),
+        pathway_outline_alpha = 0.5,
+        pathway_outline_palette = "A"
+    )
+
+    rect_layer <- result$layers[[1]]
+    fill_scale <- result$scales$get_scales("fill")
+
+    expect_equal(rect_layer$aes_params$alpha, 0.5)
+    expect_equal(fill_scale$palette(1), viridis::viridis(1, option = "A"))
+})
+
+test_that("add_pathway_outlines rejects invalid styling arguments", {
+    grob <- ggplot2::ggplot()
+    pathway_coords <- create_pathway_coords()
+
+    expect_error(
+        add_pathway_outlines(
+            grob,
+            pathway_coords,
+            pathway_outline_alpha = 1.5
+        )
+    )
+    expect_error(
+        add_pathway_outlines(
+            grob,
+            pathway_coords,
+            pathway_outline_palette = "Z"
+        )
+    )
+})
+
+test_that("plot_one_neighborhood accepts pathway outline styling arguments", {
+    expect_true(
+        all(
+            c("pathway_outline_alpha", "pathway_outline_palette") %in%
+                names(formals(plot_one_neighborhood))
+        )
+    )
+})
+
+test_that("plot_one_component accepts pathway outline styling arguments", {
+    expect_true(
+        all(
+            c("pathway_outline_alpha", "pathway_outline_palette") %in%
+                names(formals(plot_one_component))
+        )
+    )
+})
+
